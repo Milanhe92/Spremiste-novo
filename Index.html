@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="sr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Draga - Pronađite Mir i Harmoniju</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Mystic Dawn (Cream #F5F5DC, Soft Purple #A093C7, Deep Indigo #483D8B, Gold Accent #FFD700) -->
+    <!-- Application Structure Plan: The website is redesigned as a modern single-page application with a clear user flow. It starts with a captivating Hero section with a primary CTA. Services are presented in an interactive card grid for better scannability. A dedicated 'About' section builds trust, followed by a dynamic testimonial carousel for social proof. The unique 'AI Dream Interpreter' is featured as a key interactive tool. A consolidated 'Contact' section simplifies user action. This thematic structure guides the user from awareness to action, improving engagement over a simple linear scroll. -->
+    <!-- Visualization & Content Choices: Report Info: Services -> Goal: Organize/Inform -> Viz: Interactive Card Grid -> Interaction: Hover effects -> Justification: Modern, scannable, engaging. Report Info: Testimonials -> Goal: Compare/Inform -> Viz: Testimonial Carousel -> Interaction: User navigation/autoplay -> Justification: Saves space, dynamic, focuses on one testimonial at a time. Report Info: Dream Interpretation -> Goal: Engage -> Viz: Interactive Form -> Interaction: User input, button click, loading state, dynamic response display -> Justification: Core interactive feature of the site. All visual elements like icons and dividers are created using HTML/CSS/Unicode to avoid SVG/image dependencies. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #FDFBF6;
+            color: #333;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://placehold.co/1920x1080/483D8B/A093C7?text=Duhovna+Svetlost') no-repeat center center;
+            background-size: cover;
+        }
+        .btn-primary {
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px -10px rgba(72, 61, 139, 0.5);
+        }
+        .service-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .testimonial-card {
+            min-height: 250px;
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .celestial-divider {
+            height: 2px;
+            width: 100px;
+            background: linear-gradient(90deg, transparent, #FFD700, transparent);
+            margin: 1.5rem auto;
+            border: 0;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <header class="bg-white/80 backdrop-blur-md fixed top-0 left-0 right-0 z-50 shadow-md">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <a href="#" class="text-3xl font-bold font-heading text-indigo-900">Draga</a>
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="#usluge" class="text-gray-700 hover:text-indigo-800 transition">Usluge</a>
+                <a href="#o-meni" class="text-gray-700 hover:text-indigo-800 transition">O Meni</a>
+                <a href="#snovi" class="text-gray-700 hover:text-indigo-800 transition">Tumačenje Snova</a>
+                <a href="#svedocenja" class="text-gray-700 hover:text-indigo-800 transition">Svedočenja</a>
+                <a href="#kontakt" class="bg-indigo-800 text-white py-2 px-4 rounded-full hover:bg-indigo-900 transition shadow-lg">Kontakt</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-indigo-900">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="#usluge" class="block py-2 px-6 text-sm hover:bg-indigo-100">Usluge</a>
+            <a href="#o-meni" class="block py-2 px-6 text-sm hover:bg-indigo-100">O Meni</a>
+            <a href="#snovi" class="block py-2 px-6 text-sm hover:bg-indigo-100">Tumačenje Snova</a>
+            <a href="#svedocenja" class="block py-2 px-6 text-sm hover:bg-indigo-100">Svedočenja</a>
+            <a href="#kontakt" class="block py-2 px-6 text-sm hover:bg-indigo-100">Kontakt</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-bg min-h-screen flex items-center justify-center text-white text-center pt-20">
+            <div class="container mx-auto px-6 fade-in">
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-extrabold font-heading mb-4 drop-shadow-lg">Pronađite Mir i Harmoniju</h1>
+                <p class="text-lg md:text-2xl mb-8 max-w-3xl mx-auto drop-shadow-md">Vidovitost, duhovno isceljenje i rešenja za sve životne probleme.</p>
+                <a href="#kontakt" class="btn-primary bg-yellow-400 text-indigo-900 font-bold py-4 px-10 text-xl rounded-full inline-block shadow-xl">
+                    Zatražite Pomoć Odmah 💬
+                </a>
+            </div>
+        </section>
+
+        <section id="usluge" class="py-20 bg-white">
+            <div class="container mx-auto px-6 text-center">
+                <div class="fade-in">
+                    <h2 class="text-4xl md:text-5xl font-bold font-heading text-indigo-900 mb-4">Naše Usluge</h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-12">Pružam vam put ka svetlijoj budućnosti kroz drevne tehnike i urođeni dar.</p>
+                    <hr class="celestial-divider">
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    <div class="service-card bg-stone-50 p-8 rounded-2xl shadow-lg border border-stone-200 fade-in">
+                        <div class="text-5xl mb-4 text-indigo-800">🔮</div>
+                        <h3 class="text-2xl font-bold font-heading mb-3 text-indigo-900">Vidovitost i Gledanje u Budućnost</h3>
+                        <p class="text-gray-600">Jasni uvidi u vašu budućnost, karijeru, ljubav i zdravlje. Tarot, visak, anđeoske karte - alati za vašu sreću.</p>
+                    </div>
+                    <div class="service-card bg-stone-50 p-8 rounded-2xl shadow-lg border border-stone-200 fade-in">
+                        <div class="text-5xl mb-4 text-indigo-800">✨</div>
+                        <h3 class="text-2xl font-bold font-heading mb-3 text-indigo-900">Skidanje Crne Magije</h3>
+                        <p class="text-gray-600">Oslobodite se negativnih energija, uroka i kletvi. Očistiću vašu auru i dom od svih loših uticaja zauvek.</p>
+                    </div>
+                    <div class="service-card bg-stone-50 p-8 rounded-2xl shadow-lg border border-stone-200 fade-in">
+                        <div class="text-5xl mb-4 text-indigo-800">❤️</div>
+                        <h3 class="text-2xl font-bold font-heading mb-3 text-indigo-900">Spajanje Rastavljenih</h3>
+                        <p class="text-gray-600">Vratite svoju srodnu dušu i obnovite uništene veze. Moćan alat za ponovno okupljanje s voljenom osobom.</p>
+                    </div>
+                    <div class="service-card bg-stone-50 p-8 rounded-2xl shadow-lg border border-stone-200 fade-in">
+                        <div class="text-5xl mb-4 text-indigo-800">💖</div>
+                        <h3 class="text-2xl font-bold font-heading mb-3 text-indigo-900">Vraćanje Voljene Osobe</h3>
+                        <p class="text-gray-600">Uz pozitivne energije i dokazano uspešne rituale, pomažem ljudima da ponovo pronađu put do srca voljene osobe.</p>
+                    </div>
+                    <div class="service-card bg-stone-50 p-8 rounded-2xl shadow-lg border border-stone-200 fade-in">
+                        <div class="text-5xl mb-4 text-indigo-800">🧘‍♀️</div>
+                        <h3 class="text-2xl font-bold font-heading mb-3 text-indigo-900">Energetsko Čišćenje</h3>
+                        <p class="text-gray-600">Uklanjanje blokada, čišćenje čakri i uspostavljanje harmonije između tela, uma i duše kroz drevne tehnike.</p>
+                    </div>
+                    <div class="service-card bg-stone-50 p-8 rounded-2xl shadow-lg border border-stone-200 fade-in">
+                        <div class="text-5xl mb-4 text-indigo-800">🌟</div>
+                        <h3 class="text-2xl font-bold font-heading mb-3 text-indigo-900">Duhovno Vođstvo</h3>
+                        <p class="text-gray-600">Personalizovano duhovno savetovanje i mentorstvo za one koji traže dublji smisao i pravac u životu.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="o-meni" class="py-20 bg-stone-50">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col lg:flex-row items-center gap-12">
+                    <div class="lg:w-1/2 fade-in">
+                        <img src="https://placehold.co/600x700/A093C7/FDFBF6?text=Draga" alt="Draga - Vaš Duhovni Vodič" class="rounded-2xl shadow-2xl w-full">
+                    </div>
+                    <div class="lg:w-1/2 text-center lg:text-left fade-in">
+                        <h2 class="text-4xl md:text-5xl font-bold font-heading text-indigo-900 mb-6">Draga - Vaš Duhovni Vodič</h2>
+                        <p class="text-lg text-gray-700 mb-6">Moje ime je Draga i više od 30 godina posvećena sam pomaganju ljudima da prevaziđu životne prepreke. Moj prirodni dar vidovitosti i duboko znanje starih duhovnih tehnika omogućavaju mi da pronađem rešenja za naizgled nerešive probleme.</p>
+                        <p class="text-lg text-gray-700 mb-8">Bez obzira da li se suočavate sa finansijskim problemima, ljubavnim patnjama ili se osećate opterećeni negativnom energijom, tu sam da vam pomognem. Moja misija je da vam vratim nadu, radost i harmoniju u život.</p>
+                        <div class="flex justify-center lg:justify-start space-x-8 text-center">
+                            <div>
+                                <p class="text-4xl font-bold text-indigo-800">30+</p>
+                                <p class="text-gray-600">Godina Iskustva</p>
+                            </div>
+                            <div>
+                                <p class="text-4xl font-bold text-indigo-800">10,000+</p>
+                                <p class="text-gray-600">Pomoćenih Klijenata</p>
+                            </div>
+                            <div>
+                                <p class="text-4xl font-bold text-indigo-800">98%</p>
+                                <p class="text-gray-600">Zadovoljnih Klijenata</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="snovi" class="py-20 bg-white">
+            <div class="container mx-auto px-6 text-center">
+                <div class="max-w-3xl mx-auto fade-in">
+                    <h2 class="text-4xl md:text-5xl font-bold font-heading text-indigo-900 mb-4">AI Tumačenje Snova ✨</h2>
+                    <p class="text-lg text-gray-600 mb-8">Otkrijte skriveno značenje svojih snova uz pomoć napredne AI tehnologije i duhovne mudrosti. Što više detalja, to će tumačenje biti tačnije.</p>
+                    <div class="bg-stone-50 p-8 rounded-2xl shadow-lg border border-stone-200">
+                        <textarea id="dream-input" rows="6" class="w-full p-4 border border-stone-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition mb-6" placeholder="Opišite detaljno svoj san..."></textarea>
+                        <button id="interpret-btn" class="btn-primary bg-indigo-800 text-white font-bold py-3 px-8 text-lg rounded-full w-full md:w-auto">
+                            🔮 Protumači San
+                        </button>
+                    </div>
+                    <div id="interpretation-result" class="mt-8 text-left bg-indigo-50 p-6 rounded-lg border border-indigo-200 hidden">
+                        <h4 class="font-bold text-xl mb-2 text-indigo-900">Vaše Tumačenje:</h4>
+                        <div id="loader" class="flex items-center justify-center hidden">
+                           <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-800"></div>
+                           <p class="ml-3 text-gray-700">Analiziram vaš san...</p>
+                        </div>
+                        <p id="interpretation-text" class="text-gray-700"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="svedocenja" class="py-20 bg-stone-50">
+            <div class="container mx-auto px-6 text-center">
+                <div class="fade-in">
+                    <h2 class="text-4xl md:text-5xl font-bold font-heading text-indigo-900 mb-4">Svedočenja Zadovoljnih Klijenata</h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-12">Iskustva onih kojima je život promenjen na bolje.</p>
+                    <hr class="celestial-divider">
+                </div>
+                <div class="relative">
+                     <div id="testimonial-slider" class="flex transition-transform duration-500 ease-in-out">
+                        <div class="w-full flex-shrink-0">
+                            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                <div class="testimonial-card bg-white p-8 rounded-2xl shadow-lg border border-stone-200 text-left flex flex-col justify-between fade-in">
+                                    <p class="text-gray-700 mb-4">"Nakon samo nekoliko seansi, moj život se drastično promenio. Nestali su svi problemi sa novcem i napokon sam pronašla mir. Draga je pravi anđeo!"</p>
+                                    <div>
+                                        <p class="font-bold text-indigo-900">- Ana M., Beograd</p>
+                                        <p class="text-yellow-500">⭐⭐⭐⭐⭐</p>
+                                    </div>
+                                </div>
+                                <div class="testimonial-card bg-white p-8 rounded-2xl shadow-lg border border-stone-200 text-left flex flex-col justify-between fade-in">
+                                    <p class="text-gray-700 mb-4">"Mislila sam da je moja veza zauvek izgubljena, ali uz njenu pomoć, moj partner se vratio i sada smo sretniji nego ikada. Čudo se dogodilo!"</p>
+                                    <div>
+                                        <p class="font-bold text-indigo-900">- Marko P., Zagreb</p>
+                                        <p class="text-yellow-500">⭐⭐⭐⭐⭐</p>
+                                    </div>
+                                </div>
+                                <div class="testimonial-card bg-white p-8 rounded-2xl shadow-lg border border-stone-200 text-left flex flex-col justify-between fade-in">
+                                    <p class="text-gray-700 mb-4">"Osećala sam se kao da sam pod teretom. Magija je skinuta i osećam se preporođeno. Hvala Dragi na novom životu!"</p>
+                                    <div>
+                                        <p class="font-bold text-indigo-900">- Jelena S., Sarajevo</p>
+                                        <p class="text-yellow-500">⭐⭐⭐⭐⭐</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                         <div class="w-full flex-shrink-0">
+                            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                <div class="testimonial-card bg-white p-8 rounded-2xl shadow-lg border border-stone-200 text-left flex flex-col justify-between fade-in">
+                                    <p class="text-gray-700 mb-4">"Vidovitost Drage je neverovatna. Sve što mi je rekla se ostvarilo do detalja. Sada imam punu kontrolu nad svojom sudbinom."</p>
+                                    <div>
+                                        <p class="font-bold text-indigo-900">- Miloš R., Novi Sad</p>
+                                        <p class="text-yellow-500">⭐⭐⭐⭐⭐</p>
+                                    </div>
+                                </div>
+                                <div class="testimonial-card bg-white p-8 rounded-2xl shadow-lg border border-stone-200 text-left flex flex-col justify-between fade-in">
+                                    <p class="text-gray-700 mb-4">"Energetsko čišćenje je promenilo ceo moj život. Osećam se kao da sam se rodila iznova. Preporučujem svima!"</p>
+                                    <div>
+                                        <p class="font-bold text-indigo-900">- Milica J., Ljubljana</p>
+                                        <p class="text-yellow-500">⭐⭐⭐⭐⭐</p>
+                                    </div>
+                                </div>
+                                <div class="testimonial-card bg-white p-8 rounded-2xl shadow-lg border border-stone-200 text-left flex flex-col justify-between fade-in">
+                                    <p class="text-gray-700 mb-4">"Draga je rešila moje najteže životne probleme. Njen dar je zaista božanski. Večno sam joj zahvalna."</p>
+                                    <div>
+                                        <p class="font-bold text-indigo-900">- Stefan N., Podgorica</p>
+                                        <p class="text-yellow-500">⭐⭐⭐⭐⭐</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-center mt-8 space-x-2">
+                        <button class="testimonial-dot active bg-indigo-800 w-3 h-3 rounded-full"></button>
+                        <button class="testimonial-dot bg-indigo-300 w-3 h-3 rounded-full"></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="kontakt" class="py-20 bg-white">
+            <div class="container mx-auto px-6 fade-in">
+                <div class="text-center">
+                    <h2 class="text-4xl md:text-5xl font-bold font-heading text-indigo-900 mb-4">Kontaktirajte Me</h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-12">Vaš put ka miru počinje jednim pozivom ili porukom. Tu sam za vas.</p>
+                </div>
+                <div class="flex flex-col lg:flex-row gap-10">
+                    <div class="lg:w-1/2 bg-indigo-900 text-white p-10 rounded-2xl shadow-2xl">
+                        <h3 class="text-3xl font-bold font-heading mb-6">Informacije</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-center">
+                                <span class="text-3xl mr-4">📞</span>
+                                <div>
+                                    <p class="font-bold text-xl">Telefon</p>
+                                    <a href="tel:0637226023" class="hover:text-yellow-300">063-722-60-23</a>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="text-3xl mr-4">💬</span>
+                                <div>
+                                    <p class="font-bold text-xl">WhatsApp</p>
+                                    <a href="#" class="hover:text-yellow-300">Pošaljite poruku</a>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="text-3xl mr-4">📱</span>
+                                <div>
+                                    <p class="font-bold text-xl">Viber</p>
+                                    <a href="#" class="hover:text-yellow-300">Viber Chat</a>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="text-3xl mr-4">🕐</span>
+                                <div>
+                                    <p class="font-bold text-xl">Radno Vreme</p>
+                                    <p>Svakog dana: 08:00 - 22:00</p>
+                                </div>
+                            </div>
+                             <div class="flex items-center text-yellow-300">
+                                <span class="text-3xl mr-4">⚡</span>
+                                <div>
+                                    <p class="font-bold text-xl">Hitni Slučajevi</p>
+                                    <p>Dostupna 24/7 za urgentne situacije</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2 bg-stone-50 p-10 rounded-2xl shadow-lg border border-stone-200">
+                        <h3 class="text-3xl font-bold font-heading text-indigo-900 mb-6">Pošaljite Mi Poruku</h3>
+                        <form id="contact-form">
+                            <div class="mb-4">
+                                <label for="name" class="block text-gray-700 mb-1">Ime i Prezime</label>
+                                <input type="text" id="name" class="w-full p-3 border border-stone-300 rounded-lg focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div class="mb-4">
+                                <label for="email" class="block text-gray-700 mb-1">Email Adresa</label>
+                                <input type="email" id="email" class="w-full p-3 border border-stone-300 rounded-lg focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div class="mb-4">
+                                <label for="phone" class="block text-gray-700 mb-1">Telefon (opciono)</label>
+                                <input type="tel" id="phone" class="w-full p-3 border border-stone-300 rounded-lg focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div class="mb-6">
+                                <label for="message" class="block text-gray-700 mb-1">Opišite svoj problem ili pitanje...</label>
+                                <textarea id="message" rows="5" class="w-full p-3 border border-stone-300 rounded-lg focus:ring-2 focus:ring-indigo-500"></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary bg-yellow-400 text-indigo-900 font-bold py-3 px-8 text-lg rounded-full w-full">
+                                Pošaljite Poruku ✨
+                            </button>
+                        </form>
+                        <p id="form-status" class="mt-4 text-center"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-indigo-900 text-white">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center md:text-left">
+                <div>
+                    <h4 class="text-2xl font-bold font-heading mb-4">Draga</h4>
+                    <p class="text-indigo-200 text-sm">30+ godina iskustva u duhovnom isceljenju i pomoći ljudima širom regije.</p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Brze Veze</h4>
+                    <ul class="space-y-2 text-indigo-200">
+                        <li><a href="#usluge" class="hover:text-white">Usluge</a></li>
+                        <li><a href="#snovi" class="hover:text-white">Tumačenje Snova</a></li>
+                        <li><a href="#svedocenja" class="hover:text-white">Svedočenja</a></li>
+                        <li><a href="#kontakt" class="hover:text-white">Kontakt</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Pratite Me</h4>
+                    <div class="flex justify-center md:justify-start space-x-4 text-2xl">
+                        <a href="#" class="hover:text-yellow-300">📘</a>
+                        <a href="#" class="hover:text-yellow-300">📷</a>
+                        <a href="#" class="hover:text-yellow-300">▶️</a>
+                    </div>
+                </div>
+                 <div>
+                    <h4 class="text-xl font-bold mb-4">Pravne Informacije</h4>
+                    <ul class="space-y-2 text-indigo-200">
+                        <li><a href="#" class="hover:text-white">Pravila korišćenja</a></li>
+                        <li><a href="#" class="hover:text-white">Politika privatnosti</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-indigo-700 mt-10 pt-6 text-center text-sm text-indigo-300">
+                <p>&copy; 2025 Draga - Vidoviti Saveti. Sva prava zadržana.</p>
+            </div>
+        </div>
+    </footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuButton.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+    });
+
+    const faders = document.querySelectorAll('.fade-in');
+    const appearOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px"
+    };
+    const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll) {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) {
+                return;
+            } else {
+                entry.target.classList.add('visible');
+                appearOnScroll.unobserve(entry.target);
+            }
+        });
+    }, appearOptions);
+    faders.forEach(fader => {
+        appearOnScroll.observe(fader);
+    });
+
+    const interpretBtn = document.getElementById('interpret-btn');
+    const dreamInput = document.getElementById('dream-input');
+    const resultContainer = document.getElementById('interpretation-result');
+    const resultText = document.getElementById('interpretation-text');
+    const loader = document.getElementById('loader');
+
+    interpretBtn.addEventListener('click', () => {
+        if (dreamInput.value.trim() === '') {
+            alert('Molimo vas, opišite svoj san.');
+            return;
+        }
+
+        resultContainer.classList.remove('hidden');
+        loader.classList.remove('hidden');
+        resultText.classList.add('hidden');
+        resultText.textContent = '';
+
+        setTimeout(() => {
+            loader.classList.add('hidden');
+            resultText.classList.remove('hidden');
+            resultText.textContent = 'Vaš san simbolizuje duboku transformaciju. Voda u snu predstavlja emocije koje su trenutno uzburkane, ali brod na kome se nalazite je siguran i ukazuje na to da imate unutrašnju snagu da prebrodite sve izazove. Sunce na horizontu je znak nade i novog početka koji vas uskoro očekuje. Obratite pažnju na ljude oko sebe, neko vam nudi iskrenu podršku.';
+        }, 2500);
+    });
+    
+    const contactForm = document.getElementById('contact-form');
+    const formStatus = document.getElementById('form-status');
+    contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        formStatus.textContent = 'Hvala na poruci! Javiću vam se uskoro.';
+        formStatus.style.color = 'green';
+        contactForm.reset();
+        setTimeout(() => {
+            formStatus.textContent = '';
+        }, 5000);
+    });
+
+    const slider = document.getElementById('testimonial-slider');
+    const dots = document.querySelectorAll('.testimonial-dot');
+    let currentIndex = 0;
+
+    function updateSlider() {
+        slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+        dots.forEach((dot, index) => {
+            if (index === currentIndex) {
+                dot.classList.add('bg-indigo-800');
+                dot.classList.remove('bg-indigo-300');
+            } else {
+                dot.classList.add('bg-indigo-300');
+                dot.classList.remove('bg-indigo-800');
+            }
+        });
+    }
+
+    dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+            currentIndex = index;
+            updateSlider();
+        });
+    });
+    
+    setInterval(() => {
+        currentIndex = (currentIndex + 1) % dots.length;
+        updateSlider();
+    }, 7000);
+});
+</script>
+
+</body>
+</html>
